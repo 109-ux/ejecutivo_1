@@ -1,0 +1,303 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-hanken);
+  --font-serif: var(--font-fraunces);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --color-navy-soft: var(--navy-soft);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* ----------------------------------------------------------------
+   LIGHT (day) — brand navy deep stays constant; --navy adapts as
+   the heading color so it reads dark on light, cream on dark.
+-----------------------------------------------------------------*/
+:root {
+  --radius: 0.5rem;
+  --background: oklch(0.99 0.004 240);
+  --foreground: oklch(0.22 0.03 250);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.03 250);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.03 250);
+  --primary: oklch(0.26 0.06 255);
+  --primary-foreground: oklch(0.99 0.004 240);
+  --secondary: oklch(0.96 0.01 240);
+  --secondary-foreground: oklch(0.26 0.06 255);
+  --muted: oklch(0.96 0.008 240);
+  --muted-foreground: oklch(0.45 0.02 250);
+  --accent: oklch(0.95 0.02 250);
+  --accent-foreground: oklch(0.26 0.06 255);
+  --destructive: oklch(0.55 0.22 27);
+  --border: oklch(0.9 0.008 240);
+  --input: oklch(0.92 0.008 240);
+  --ring: oklch(0.26 0.06 255);
+  --chart-1: oklch(0.26 0.06 255);
+  --chart-2: oklch(0.7 0.11 75);
+  --chart-3: oklch(0.5 0.05 250);
+  --chart-4: oklch(0.6 0.08 250);
+  --chart-5: oklch(0.75 0.13 70);
+  /* Brand: heading navy adapts to dark in light mode */
+  --navy: oklch(0.24 0.06 256);
+  --navy-deep: oklch(0.18 0.05 256);
+  --navy-soft: oklch(0.34 0.05 255);
+  --gold: oklch(0.68 0.13 78);
+  --gold-soft: oklch(0.82 0.1 82);
+  --sidebar: oklch(0.99 0.004 240);
+  --sidebar-foreground: oklch(0.22 0.03 250);
+  --sidebar-primary: oklch(0.26 0.06 255);
+  --sidebar-primary-foreground: oklch(0.99 0.004 240);
+  --sidebar-accent: oklch(0.96 0.01 240);
+  --sidebar-accent-foreground: oklch(0.26 0.06 255);
+  --sidebar-border: oklch(0.9 0.008 240);
+  --sidebar-ring: oklch(0.26 0.06 255);
+}
+
+/* ----------------------------------------------------------------
+   DARK (night) — invert to dark; --navy becomes cream so headings
+   stay legible on dark glass. Brand navy-deep stays dark.
+-----------------------------------------------------------------*/
+.dark {
+  --background: oklch(0.17 0.025 256);
+  --foreground: oklch(0.96 0.006 240);
+  --card: oklch(0.21 0.03 256);
+  --card-foreground: oklch(0.96 0.006 240);
+  --popover: oklch(0.21 0.03 256);
+  --popover-foreground: oklch(0.96 0.006 240);
+  --primary: oklch(0.75 0.13 78);
+  --primary-foreground: oklch(0.17 0.025 256);
+  --secondary: oklch(0.25 0.03 256);
+  --secondary-foreground: oklch(0.96 0.006 240);
+  --muted: oklch(0.25 0.025 256);
+  --muted-foreground: oklch(0.72 0.02 250);
+  --accent: oklch(0.26 0.04 256);
+  --accent-foreground: oklch(0.96 0.006 240);
+  --destructive: oklch(0.65 0.2 25);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.75 0.13 78);
+  --chart-1: oklch(0.75 0.13 78);
+  --chart-2: oklch(0.55 0.06 255);
+  --chart-3: oklch(0.6 0.1 70);
+  --chart-4: oklch(0.45 0.05 255);
+  --chart-5: oklch(0.8 0.12 75);
+  /* Heading color flips to cream in dark mode */
+  --navy: oklch(0.96 0.008 240);
+  --navy-deep: oklch(0.14 0.03 256);
+  --navy-soft: oklch(0.4 0.04 255);
+  --gold: oklch(0.78 0.14 80);
+  --gold-soft: oklch(0.86 0.1 82);
+  --sidebar: oklch(0.21 0.03 256);
+  --sidebar-foreground: oklch(0.96 0.006 240);
+  --sidebar-primary: oklch(0.75 0.13 78);
+  --sidebar-primary-foreground: oklch(0.17 0.025 256);
+  --sidebar-accent: oklch(0.26 0.04 256);
+  --sidebar-accent-foreground: oklch(0.96 0.006 240);
+  --sidebar-border: oklch(1 0 0 / 12%);
+  --sidebar-ring: oklch(0.75 0.13 78);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    color-scheme: light;
+    position: relative;
+  }
+  html.dark {
+    color-scheme: dark;
+    position: relative;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans), system-ui, sans-serif;
+    font-feature-settings: "ss01", "cv01";
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+  }
+  /* Decorative color blobs behind everything — visible through glass */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 55% 45% at 12% 18%, color-mix(in oklch, var(--gold) 14%, transparent), transparent 62%),
+      radial-gradient(ellipse 50% 40% at 88% 75%, color-mix(in oklch, var(--navy-soft) 16%, transparent), transparent 62%),
+      radial-gradient(ellipse 60% 50% at 50% 50%, color-mix(in oklch, var(--gold) 5%, transparent), transparent 70%);
+  }
+}
+
+@layer utilities {
+  .text-navy { color: var(--navy); }
+  .bg-navy { background-color: var(--navy); }
+  .bg-navy-deep { background-color: var(--navy-deep); }
+  .text-gold { color: var(--gold); }
+  .bg-gold { background-color: var(--gold); }
+  .border-gold { border-color: var(--gold); }
+
+  .gold-gradient-text {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-soft) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Hero / dark panel background — consistent across themes */
+  .navy-radial {
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, oklch(0.3 0.06 255 / 0.55) 0%, transparent 70%),
+      linear-gradient(180deg, var(--navy-deep) 0%, color-mix(in oklch, var(--navy-deep) 85%, #000) 100%);
+  }
+
+  .gold-rule {
+    height: 2px;
+    width: 64px;
+    background: linear-gradient(90deg, var(--gold) 0%, transparent 100%);
+  }
+  .gold-rule-center {
+    height: 2px;
+    width: 64px;
+    background: linear-gradient(90deg, transparent 0%, var(--gold) 50%, transparent 100%);
+  }
+
+  .fine-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+  .fine-scroll::-webkit-scrollbar-thumb {
+    background-color: oklch(0.7 0.12 75 / 0.5);
+    border-radius: 9999px;
+  }
+  .fine-scroll::-webkit-scrollbar-track { background-color: transparent; }
+
+  /* ---- Glassmorphism with frosted grain texture ---- */
+  .glass,
+  .glass-navy,
+  .glass-soft {
+    position: relative;
+    isolation: isolate;
+  }
+  .glass {
+    background: color-mix(in oklch, var(--background) 58%, transparent);
+    backdrop-filter: blur(30px) saturate(165%);
+    -webkit-backdrop-filter: blur(30px) saturate(165%);
+    border: 1px solid color-mix(in oklch, white 18%, transparent);
+  }
+  .glass-soft {
+    background: color-mix(in oklch, var(--background) 80%, transparent);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid color-mix(in oklch, white 12%, transparent);
+  }
+  .glass-navy {
+    background: color-mix(in oklch, var(--navy-deep) 55%, transparent);
+    backdrop-filter: blur(30px) saturate(165%);
+    -webkit-backdrop-filter: blur(30px) saturate(165%);
+    border: 1px solid color-mix(in oklch, white 16%, transparent);
+  }
+  .glass-gold-border {
+    border: 1px solid color-mix(in oklch, var(--gold) 45%, transparent);
+  }
+  /* Frosted grain overlay — gives the glass a real texture */
+  .glass::after,
+  .glass-navy::after,
+  .glass-soft::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+    opacity: 0.12;
+    mix-blend-mode: overlay;
+    border-radius: inherit;
+  }
+  /* Top edge highlight — light catching the glass */
+  .glass::before,
+  .glass-navy::before,
+  .glass-soft::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    pointer-events: none;
+    z-index: 1;
+    background: linear-gradient(90deg, transparent, color-mix(in oklch, white 35%, transparent), transparent);
+    border-radius: inherit;
+  }
+
+  /* ---- Geometric forms (clip-path) ---- */
+  .geo-cut {
+    clip-path: polygon(
+      0 0,
+      calc(100% - 26px) 0,
+      100% 26px,
+      100% 100%,
+      26px 100%,
+      0 calc(100% - 26px)
+    );
+  }
+  .geo-cut-sm {
+    clip-path: polygon(
+      0 0,
+      calc(100% - 16px) 0,
+      100% 16px,
+      100% 100%,
+      16px 100%,
+      0 calc(100% - 16px)
+    );
+  }
+  .geo-hex {
+    clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0% 50%);
+  }
+  .geo-corner {
+    clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
+  }
+  .geo-shadow {
+    filter: drop-shadow(0 10px 24px oklch(0.2 0.05 256 / 0.12));
+  }
+  .geo-shadow-lg {
+    filter: drop-shadow(0 18px 40px oklch(0.2 0.05 256 / 0.18));
+  }
+}
